@@ -43,7 +43,7 @@ public class Program {
     public void AssertParse(label: string, src: string, wantOk: bool) {
         let got: bool = this.ParseOK(src)
         if (got != wantOk) {
-            let want: string = "OK"
+            var want: string = "OK"
             if (!wantOk) { want = "FAIL" }
             Console.WriteLine("  x {label} : expected {want}, got opposite on '{src}'")
             this.Failures = this.Failures + 1
