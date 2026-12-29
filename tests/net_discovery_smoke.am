@@ -90,8 +90,8 @@ public class Program {
         Pollen.StartCapabilityWriter("node-a", "127.0.0.1", 18761)
         Pollen.StartCapabilityReader()
         Threading.ThreadSleep(300)
-        let self: string = Args_Get(0)
-        @c { char cmd[600]; snprintf(cmd, sizeof(cmd), "%s peer > peer.log 2>&1 &", (const char*) self); if (system(cmd) != 0) { } }
+        let selfExe: string = Args_Get(0)
+        @c { char cmd[600]; snprintf(cmd, sizeof(cmd), "%s peer > peer.log 2>&1 &", (const char*) selfExe); if (system(cmd) != 0) { } }
 
         let b: string = Program.WaitResolve("svc.b", "127.0.0.1:18762", 8000)
         Program.Check(b == "127.0.0.1:18762", "A finds B's topic through its announcements, without a shared directory (" + b + ")")
